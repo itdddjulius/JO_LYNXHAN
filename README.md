@@ -1,5 +1,7 @@
 # LYNXHAN_DOCKERqa
 
+## Visit LIVE at - https://jolynxhan-bgqs6w44u-itdddjuliusgmailcoms-projects.vercel.app
+
 ## Vercel registry-push failure
 
 The supplied log fails during buildah push to vcr.vercel.com with exit 125. It stops before the detailed cause, so authentication, registry availability, network or image-format causes cannot be distinguished. This QA version avoids that failing stage by deploying the browser application as static assets. It does not repair Vercel's registry service itself.
