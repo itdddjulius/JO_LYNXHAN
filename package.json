@@ -1,1 +1,11 @@
-{"name":"jolynxhanqa6","private":true,"type":"module","scripts":{"dev":"node qa-server.mjs","test":"node --test tests/*.cjs","bundle":"node bundle-docs.mjs"}}
+{
+  "name": "lynxhan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.cjs",
+    "bundle": "php bundle-docs.php",
+    "dev": "php -S 0.0.0.0:4173 -t dist router.php"
+  }
+}

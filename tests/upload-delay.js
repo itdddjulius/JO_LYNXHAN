@@ -1,0 +1,5 @@
+// Local /qa/ only: keeps the real parser pending long enough to inspect progress.
+const realPdfParser=Parsers.pdf;Parsers.pdf=async file=>{await new Promise(resolve=>setTimeout(resolve,2500));return realPdfParser(file)};
+const qaLabel=document.createElement('p');qaLabel.textContent='QA: real PDF parser with a 2.5-second visibility delay; no mocked document content.';qaLabel.style='position:fixed;bottom:65px;right:8px;background:#342a18;color:white;padding:5px;font-size:12px;z-index:100;max-width:260px';document.body.append(qaLabel);
+
+let progressSeen=false;const watchProgress=new MutationObserver(()=>{const p=document.getElementById('uploadProgress'),sp=p?.querySelector('.spinner');if(!progressSeen&&p&&!p.hidden&&sp&&getComputedStyle(sp).animationName==='spin'&&sp.getBoundingClientRect().width>0){progressSeen=true;qaLabel.textContent='QA: upload progress circle observed before parsing completed.';qaLabel.dataset.progressSeen='true';}});watchProgress.observe(document.body,{subtree:true,attributes:true,childList:true});

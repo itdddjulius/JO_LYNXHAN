@@ -1,11 +1,75 @@
-# JO / JOLYNXHANqa6 — Evidence Conversation Studio
+# LYNXHAN_DOCKER
 
-QA release · 28 November 2026 · refactored from the supplied JOLYNXHANqa2 ZIP.
+## Start with Docker Compose
 
-## Start
-Open `dist/index.html` or serve the dist folder from a static HTTP server. Local file/worker restrictions differ between browsers, so static hosting is recommended. No Python or application backend is required for the app. Developers may run `npm run dev` for the local QA server. The production deployment contains only dist assets; local fictional provider routes are not deployed.
+Install Docker Desktop (or Docker Engine with the Compose v2 plugin) and start Docker. Extract this ZIP and open a terminal in the LYNXHAN_DOCKER folder containing compose.yaml. Run:
 
-## What changed
+    docker compose up
+
+The first run downloads the FrankenPHP/PHP 8.4 base image and builds the application. Open http://localhost:8080. The health endpoint is http://localhost:8080/health. No local PHP, Node, Python, npm, Composer, database or API key is required to start the application. AI answers still require the user's provider key entered in the application.
+
+To run in the background:
+
+    docker compose up -d
+
+To inspect status and logs:
+
+    docker compose ps
+    docker compose logs -f lynxhan
+
+To stop and remove the container:
+
+    docker compose down
+
+To rebuild after editing application files:
+
+    docker compose up --build
+
+If port 8080 is occupied, set LYNXHAN_PORT in a .env file alongside compose.yaml, for example LYNXHAN_PORT=8081, then run docker compose up and open http://localhost:8081. No .env file is needed for the default port. Docker publishes the port on the host; use a loopback-only mapping if access should be limited to your own computer.
+
+## What is included
+
+The existing HTML5/CSS/JavaScript/PHP application, all parsing and AI modules, vendor assets, samples, four languages, original tests, PHP entry routes and Vercel configuration are retained. Dockerfile packages dist/ only; development fixtures and tests are excluded from the image. compose.yaml adds a health check and restart policy. No source bind mounts are needed. The Vercel Dockerfile remains available separately.
+
+Evidence and review edits remain browser-session data. Export reviews and transcripts before closing the tab. Container restarts do not provide permanent document storage. The existing LYNXHAN guide PDF describes the application; this README and Deployment document provide the Docker Compose instructions for this release.
+
+## Verification
+
+The previous release passed 40 automated tests and browser smoke checks. This release retains those tests. See QA-results.txt for this environment's current results; PHP HTTP checks skip when PHP is unavailable. Docker/Compose is unavailable in the packaging environment, so the image build and docker compose up could not be executed here. The Compose YAML and build paths were checked programmatically. Live provider inference remains dependent on your credentials and provider CORS.
+
+---
+
+# LYNXHAN - PHP-hosted Evidence Conversation Studio
+
+Generated 30 November 2026 from https://github.com/itdddjulius/JO_LYNXHAN at commit 9210d2b425c708f59eda81a55ae9687783f3d954.
+
+## Run locally
+
+With PHP 8.4 or newer, run from this directory:
+
+    php -S 127.0.0.1:8080 -t dist router.php
+
+Open http://localhost:8080. No Node server, Python, application framework, npm package installation or Composer package is required to run LYNXHAN.
+
+## Current functionality
+
+The qa6 evidence workspace is preserved: PDF/PPTX/XLSX browser ingestion, eight AI providers, custom engines, reference-aware retrieval, exact citations with correction/fallback, review overlays, appended evidence, original downloads, numeric sheet calculator, URL explorer, draft/history/clipboard tools, transcripts, pinnable windows, fixed navigation, Contact and four shell languages. FEATURE-PARITY.md maps every retained capability to source modules and verification. Vendor bundles, licences, samples and the original gold design PDF remain included.
+
+## PHP and Vercel
+
+index.php supplies the root entry and /health and /api/health JSON routes. Static assets remain in dist/. The local router confines file serving to that document root. Dockerfile.vercel runs FrankenPHP/PHP 8.4 with Caddy; vercel.json selects Vercel's Container framework. The configured destination scope is itdddjuliusgmailcoms-projects. Follow DEPLOYMENT.md for Git or CLI deployment. No deployment or account modification has been performed.
+
+A container build requires a Vercel account with Container access. The current runtime is beta; account availability and pricing should be reviewed in that account. The archived vercel-php custom runtime is unnecessary. Docker is infrastructure around the requested PHP/HTML/CSS/JavaScript application; it introduces no additional application language.
+
+## Documentation and QA
+
+Both navigation bars open the updated Markdown documents. The original design PDF remains accessible, and LYNXHAN-Guide.pdf covers this release. Refresh embedded documentation with php bundle-docs.php. Optional JavaScript development checks run with node --test tests/*.cjs. PHP HTTP tests use php or PHP_BINARY. Local fictional QA routes require LYNXHAN_QA=1 and are excluded from the production container.
+
+UPSTREAM-README.md preserves the original repository README. The notes below retain its feature explanations and limitations, with newer hosting instructions above taking precedence over its earlier development commands.
+
+## Original qa6 feature notes
+
+
 Ask with evidence no longer opens Retrieval trace. Local retrieval and PDF cross-reference traversal still run internally. Instead, a Processing question window opens in the viewport centre with a rotating gold circle. It can be pinned, dragged and scrolled. On completion or failure the circle stops; unpinned progress windows close automatically, while pinned ones retain a finished message. Closing a progress window does not cancel the network request.
 
 Submitted questions remain in the editable draft. Reuse question, Repeat last question and Question history restore earlier prompts without automatically sending them. Copy question, Copy answer, Paste into question and Clear draft support iterative work. Ctrl+Enter or Command+Enter submits. Native selection, context menus and keyboard copy/paste remain available. Clipboard denial displays a selectable-text fallback for copying and native-paste guidance. The next question can be drafted while a request is running. Changes made to that draft are not overwritten on completion. Include previous question as context can be disabled for independent questions; the last two successful questions are also supplied as conversation metadata. The current request uses the key/provider/model saved before submission.

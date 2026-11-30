@@ -1,14 +1,10 @@
-
-> test
-> node --test tests/*.cjs
-
-✔ at least 10 distinct documented provider/model pairs with separate provider origins (1.005544ms)
-✔ model discovery deduplicates, preserves new text models, excludes non-chat modalities (1.07584ms)
-✔ groq request dispatch uses only its own key, model and protocol (0.60399ms)
-✔ openai request dispatch uses only its own key, model and protocol (0.221934ms)
-✔ deepseek request dispatch uses only its own key, model and protocol (0.207041ms)
-✔ invalid, refused and truncated outputs rejected without displaying claims (0.317709ms)
-✔ HTTP and network errors surfaced; keys redacted; no cross-provider fallback (0.64484ms)
+✔ at least 10 distinct documented provider/model pairs with separate provider origins (1.139848ms)
+✔ model discovery deduplicates, preserves new text models, excludes non-chat modalities (1.001452ms)
+✔ groq request dispatch uses only its own key, model and protocol (0.674295ms)
+✔ openai request dispatch uses only its own key, model and protocol (0.253017ms)
+✔ deepseek request dispatch uses only its own key, model and protocol (0.18784ms)
+✔ invalid, refused and truncated outputs rejected without displaying claims (0.403231ms)
+✔ HTTP and network errors surfaced; keys redacted; no cross-provider fallback (0.393266ms)
 PASS recognises decimal cross references
 PASS chunks maintain numbered sections across pages
 PASS traverses target and exclusion with cycle termination
@@ -24,41 +20,44 @@ PASS non-numeric calculation rejected
 PASS no matching numeric rows rejected
 PASS source locators include correct structures
 14 checks passed
-✔ tests/core.test.cjs (154.779268ms)
-✔ case and whitespace differences restore actual source bytes (1.549683ms)
-✔ paraphrases and invented IDs are not repaired into evidence (0.237537ms)
-✔ one repair attempt accepts corrected quote, not invented original claim (0.514865ms)
-✔ two invalid responses fall back to clearly flagged exact source excerpts (15.806806ms)
-✔ malformed JSON repairs once; network failure is not hidden as a generated answer (1.191785ms)
-✔ a claim with one fabricated source is withheld in full (0.333002ms)
-✔ valid empty claims preserve insufficient-evidence response without fabricated citations (0.207843ms)
-✔ openrouter dispatch protocol with isolated key (1.204293ms)
-✔ sambanova dispatch protocol with isolated key (0.390788ms)
-✔ nvidia dispatch protocol with isolated key (1.345265ms)
-✔ cloudflare dispatch protocol with isolated key (0.375305ms)
-✔ cerebras dispatch protocol with isolated key (0.111858ms)
-✔ custom engines validate endpoints and support chat and Responses without overwriting built-ins (0.799604ms)
-✔ request rejects missing key and unconfigured Cloudflare without network call (0.281684ms)
-✔ question handler has progress cleanup, retains draft and hides retrieval trace (0.350849ms)
-✔ single-file and three-file uploads accepted; duplicate formats and legacy rejected (1.808963ms)
-✔ upload size budgets enforced (0.336457ms)
-✔ review edit preserves immutable original text, updates references and revision (1.001237ms)
-✔ new questions retrieve saved appended content and exact quote validation sees the revision (1.455421ms)
-✔ restore removes overlay and keeps revision monotonic (0.227823ms)
-✔ added content has no invented page, slide or cell locator (0.173812ms)
-✔ worksheet text edits block cached calculations; notes-only edits do not (0.279631ms)
-✔ blank/oversize edits rejected; audit events bounded to twenty (0.360363ms)
-✔ docs bundle contains every navigation document exactly (1.234429ms)
-✔ save isolates provider settings; switching discards drafts; refresh does not activate drafts (3.681703ms)
-✔ remember and forget affect only selected provider; failed save retains prior active key (1.664326ms)
-✔ incremental uploads retain earlier types and allocate distinct source IDs (17.266155ms)
-✔ failed batch parsing leaves previous evidence and original files intact (1.639618ms)
-✔ replacement cannot discard review edits (2.813306ms)
-ℹ tests 37
+✔ tests/core.test.cjs (61.102931ms)
+✔ Vercel container configuration packages only the PHP/HTML/CSS/JS application (1.129202ms)
+﹣ PHP production serves the app, workers, samples and health; QA stays disabled (0.1344ms) # SKIP
+﹣ PHP QA fixture is available only with the explicit local flag (0.131896ms) # SKIP
+✔ case and whitespace differences restore actual source bytes (1.037716ms)
+✔ paraphrases and invented IDs are not repaired into evidence (0.143654ms)
+✔ one repair attempt accepts corrected quote, not invented original claim (0.43616ms)
+✔ two invalid responses fall back to clearly flagged exact source excerpts (0.257925ms)
+✔ malformed JSON repairs once; network failure is not hidden as a generated answer (0.555508ms)
+✔ a claim with one fabricated source is withheld in full (0.133368ms)
+✔ valid empty claims preserve insufficient-evidence response without fabricated citations (0.094891ms)
+✔ openrouter dispatch protocol with isolated key (1.180419ms)
+✔ sambanova dispatch protocol with isolated key (0.258205ms)
+✔ nvidia dispatch protocol with isolated key (0.173669ms)
+✔ cloudflare dispatch protocol with isolated key (0.200789ms)
+✔ cerebras dispatch protocol with isolated key (0.069945ms)
+✔ custom engines validate endpoints and support chat and Responses without overwriting built-ins (3.498872ms)
+✔ request rejects missing key and unconfigured Cloudflare without network call (0.144355ms)
+✔ question handler has progress cleanup, retains draft and hides retrieval trace (0.205827ms)
+✔ single-file and three-file uploads accepted; duplicate formats and legacy rejected (1.588036ms)
+✔ upload size budgets enforced (0.169703ms)
+✔ review edit preserves immutable original text, updates references and revision (3.533513ms)
+✔ new questions retrieve saved appended content and exact quote validation sees the revision (0.936825ms)
+✔ restore removes overlay and keeps revision monotonic (0.178395ms)
+✔ added content has no invented page, slide or cell locator (0.327197ms)
+✔ worksheet text edits block cached calculations; notes-only edits do not (0.272356ms)
+✔ blank/oversize edits rejected; audit events bounded to twenty (0.277994ms)
+✔ docs bundle contains every navigation document exactly (1.115441ms)
+✔ save isolates provider settings; switching discards drafts; refresh does not activate drafts (2.854842ms)
+✔ remember and forget affect only selected provider; failed save retains prior active key (1.222942ms)
+✔ incremental uploads retain earlier types and allocate distinct source IDs (3.226486ms)
+✔ failed batch parsing leaves previous evidence and original files intact (1.110975ms)
+✔ replacement cannot discard review edits (1.396951ms)
+ℹ tests 40
 ℹ suites 0
-ℹ pass 37
+ℹ pass 38
 ℹ fail 0
 ℹ cancelled 0
-ℹ skipped 0
+ℹ skipped 2
 ℹ todo 0
-ℹ duration_ms 216.801161
+ℹ duration_ms 119.378451

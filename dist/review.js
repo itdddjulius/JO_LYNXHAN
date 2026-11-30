@@ -1,0 +1,12 @@
+'use strict';
+globalThis.Review=(()=>{
+ const ext=name=>name.split('.').pop().toLowerCase();
+ function validateFiles(list){const accepted=[...list].filter(f=>/\.(pdf|pptx|xlsx|ppt|xls)$/i.test(f.name));if(accepted.some(f=>/\.(ppt|xls)$/i.test(f.name)))throw Error('Convert legacy PPT/XLS files to PPTX/XLSX first.');if(!accepted.length)throw Error('Choose a PDF, PPTX or XLSX file.');for(const type of ['pdf','pptx','xlsx'])if(accepted.filter(f=>ext(f.name)===type).length>1)throw Error('Select at most one '+type.toUpperCase()+' per submission.');if(accepted.some(f=>f.size>30000000)||accepted.reduce((n,f)=>n+f.size,0)>65000000)throw Error('Limit: 30 MB per file and 65 MB per submission.');return accepted;}
+ function prepare(c){return {...c,originalTitle:c.title||'',originalText:c.text,editedText:c.text,notes:'',revision:0,reviewed:false,audit:[]};}
+ function validate(title,text,notes){if(typeof title!=='string'||!title.trim()||title.length>180)throw Error('Provide a title up to 180 characters.');if(typeof text!=='string'||!text.trim()||text.length>12000)throw Error('Evidence text must contain 1–12,000 characters.');if(typeof notes!=='string'||notes.length>4000)throw Error('Additional notes must be at most 4,000 characters.');}
+ function edit(c,{title,text,notes=''}){validate(title,text,notes);const revision=c.revision+1,body=text.trim(),note=notes.trim();return {...c,title:title.trim(),editedText:body,notes:note,text:body+(note?'\n\n[USER-ADDED REVIEW NOTES]\n'+note:''),refs:RFP.refs(body+'\n'+note),revision,reviewed:title.trim()!==c.originalTitle||body!==c.originalText||!!note,audit:[...(c.audit||[]),{at:new Date().toISOString(),action:'edit',revision,previous:{title:c.title,text:c.editedText,notes:c.notes}}].slice(-20)};}
+ function restore(c){if(c.kind==='user')throw Error('A user-added record has no original extracted text.');return {...c,title:c.originalTitle,editedText:c.originalText,notes:'',text:c.originalText,refs:RFP.refs(c.originalText),revision:c.revision+1,reviewed:false,audit:[...(c.audit||[]),{at:new Date().toISOString(),action:'restore',revision:c.revision+1}].slice(-20)};}
+ function add(doc,title,text,id){validate(title,text,'');return {...prepare({id,kind:'user',doc,title:title.trim(),text:text.trim(),refs:RFP.refs(text)}),createdAt:new Date().toISOString()};}
+ const sheetChanged=(records,doc,sheet)=>records.some(c=>c.kind==='xlsx'&&c.doc===doc&&c.sheet===sheet&&c.editedText!==c.originalText);
+ return {ext,validateFiles,prepare,edit,restore,add,sheetChanged};
+})();
