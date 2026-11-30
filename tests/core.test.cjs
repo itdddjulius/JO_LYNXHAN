@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+vm.runInThisContext(fs.readFileSync(__dirname+'/../dist/core.js','utf8'));
+vm.runInThisContext(fs.readFileSync(__dirname+'/../dist/demo.js','utf8'));
+let count=0;function test(name,f){f();count++;console.log('PASS '+name)}
+const chunks=DEMO.chunks.map((c,i)=>({...c,id:'S'+(i+1)}));
+test('recognises decimal cross references',()=>assert.deepEqual(RFP.refs('See Section 2.3 and Section 3.1. Section 2.3'),['2.3','3.1']));
+test('chunks maintain numbered sections across pages',()=>{let r=RFP.pdfChunks([{page:1,text:'1.1 Overview\nSee Section 2.3'},{page:2,text:'Continued overview\n2.3 Recovery\nFour hours'}],'a.pdf');assert.equal(r[0].endPage,2);assert.equal(r[1].section,'2.3')});
+test('traverses target and exclusion with cycle termination',()=>{let r=RFP.retrieve(chunks,'Section 1.1 recovery');assert(r.evidence.some(c=>c.section==='2.3'));assert(r.evidence.some(c=>c.section==='3.1'));assert.equal(new Set(r.evidence.map(c=>c.id)).size,r.evidence.length)});
+test('missing references produce warnings',()=>assert(RFP.retrieve([{id:'a',kind:'pdf',doc:'a',section:'1.1',text:'recovery See Section 9.9',refs:['9.9']}],'recovery').warnings.some(x=>x.includes('Unresolved'))));
+test('depth and evidence budgets are bounded',()=>{let a=Array.from({length:9},(_,i)=>({id:''+i,kind:'pdf',doc:'a',section:'1.'+i,text:i?'neutral':'start',refs:['1.'+(i+1)]}));let r=RFP.retrieve(a,'start',5);assert(r.evidence.length<=5);assert(r.warnings.length)});
+test('unanswerable retrieval returns no evidence',()=>assert.equal(RFP.retrieve(chunks,'zzzyyyxxx').evidence.length,0));
+test('valid exact quotation accepted',()=>assert.equal(RFP.claims({claims:[{text:'Supported claim',sources:[{id:chunks[0].id,quote:chunks[0].text.slice(0,30)}]}]},chunks).length,1));
+test('fabricated source IDs rejected',()=>assert.throws(()=>RFP.claims({claims:[{text:'x',sources:[{id:'fake',quote:'fabricated quote'}]}]},chunks)));
+test('fabricated quotations rejected',()=>assert.throws(()=>RFP.claims({claims:[{text:'x',sources:[{id:chunks[0].id,quote:'unseen fabricated quotation'}]}]},chunks)));
+test('unsourced claims rejected',()=>assert.throws(()=>RFP.claims({claims:[{text:'x',sources:[]}]},chunks)));
+test('filtered numeric total excludes optional row',()=>assert.equal(RFP.sum([{type:'Base',n:80000},{type:'Base',n:20000},{type:'Optional',n:5000}],'n','type','Base').total,100000));
+test('non-numeric calculation rejected',()=>assert.throws(()=>RFP.sum([{n:'100'}],'n')));
+test('no matching numeric rows rejected',()=>assert.throws(()=>RFP.sum([{n:1,type:'a'}],'n','type','b')));
+test('source locators include correct structures',()=>{assert(RFP.cite(chunks.find(c=>c.kind==='pdf')).includes('§'));assert(RFP.cite(chunks.find(c=>c.kind==='pptx')).includes('slide'));assert(RFP.cite(chunks.find(c=>c.kind==='xlsx')).includes('!'))});
+console.log(count+' checks passed');

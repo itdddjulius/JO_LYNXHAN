@@ -1,0 +1,1 @@
+{"name":"jolynxhanqa6","private":true,"type":"module","scripts":{"dev":"node qa-server.mjs","test":"node --test tests/*.cjs","bundle":"node bundle-docs.mjs"}}
