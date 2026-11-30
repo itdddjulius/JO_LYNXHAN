@@ -30,15 +30,26 @@ async function stopServer(server) {
   await stopped;
 }
 
-test('Vercel container configuration packages only the PHP/HTML/CSS/JS application', () => {
-  assert.equal(JSON.parse(fs.readFileSync('vercel.json')).framework, 'container');
-  const docker = fs.readFileSync('Dockerfile.vercel', 'utf8');
-  assert.match(docker, /frankenphp:1-php8\.4-alpine/);
-  assert.match(docker, /COPY dist \/app\/dist/);
-  assert(!docker.includes('node'));
-  assert(!docker.includes('python'));
-  assert(!docker.includes('COPY tests'));
-  assert(fs.readFileSync('Caddyfile', 'utf8').includes('php_server'));
+test('Vercel static build avoids container publishing and retains the browser application', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json'));
+  assert.equal(config.framework, null);
+  assert.equal(config.outputDirectory, '.vercel-static');
+  assert(!fs.existsSync('Dockerfile'));
+  assert(!fs.existsSync('Dockerfile.vercel'));
+  assert(fs.readFileSync('compose.yaml','utf8').includes('dockerfile: docker/Dockerfile'));
+  const build = spawnSync(global.process.execPath, ['scripts/build-vercel.mjs'], { encoding:'utf8' });
+  assert.equal(build.status, 0, build.stderr);
+  for (const entry of fs.readdirSync('dist', { recursive:true, withFileTypes:true })) {
+    if (!entry.isFile()) continue;
+    const parent = entry.parentPath || entry.path;
+    const original = require('node:path').join(parent,entry.name);
+    const relative = require('node:path').relative('dist',original);
+    const target = require('node:path').join('.vercel-static',relative);
+    if (/\.php$/i.test(entry.name)) assert(!fs.existsSync(target));
+    else assert.deepEqual(fs.readFileSync(target),fs.readFileSync(original),relative);
+  }
+  assert.equal(JSON.parse(fs.readFileSync('.vercel-static/health.json')).runtime,'static');
+  for (const route of ['/health','/api/health']) assert(config.rewrites.some(r => r.source===route && r.destination==='/health.json'));
 });
 
 test('PHP production serves the app, workers, samples and health; QA stays disabled', { skip: !hasPHP }, async () => {

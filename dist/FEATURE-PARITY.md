@@ -1,3 +1,7 @@
+# QA hosting update
+
+All existing browser logic is retained unchanged. Docker uses docker/Dockerfile and PHP. Vercel uses a static deployment with generated health JSON instead of PHP execution. This replaces the previous Container deployment configuration to avoid its registry-push stage.
+
 # LYNXHAN functionality preservation map
 
 Source https://github.com/itdddjulius/JO_LYNXHAN
@@ -34,6 +38,6 @@ The source identifies itself as JOLYNXHANqa6. LYNXHAN retains its browser module
 | Fixed header/footer, Markdown, Contact and portfolio | app.js, style.css | Retained navigation; deployment/feature-map documents added |
 | Original gold architecture PDF and fixture documents | Existing binary assets | Byte-preserved files |
 | Production PHP entry and health routes | index.php, router.php | Added PHP HTTP checks |
-| Vercel deployment configuration | Dockerfile.vercel, Caddyfile, vercel.json | Configuration checks; cloud build pending |
+| Vercel static deployment | scripts/build-vercel.mjs, vercel.json | Complete static copy and PHP exclusion tested; cloud deployment pending |
 
 No Python application or development scripts and no Node HTTP server are included. The JavaScript tests use Node only as development tooling. Existing limits remain explicit: scanned PDFs need OCR, formula results are cached values, evidence edits last for the browser session, URL extraction is bounded to supplied/fetchable HTML, and live provider access depends on the user's credentials and provider policies.

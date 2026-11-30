@@ -4,7 +4,7 @@ services:
   lynxhan:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: docker/Dockerfile
     ports:
       - "${LYNXHAN_PORT:-8080}:80"
     environment:

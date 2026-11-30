@@ -1,3 +1,5 @@
+> LYNXHAN_DOCKERqa: current hosting instructions are in Deployment and README. Docker Compose uses PHP; Vercel uses the complete browser application as static assets. Earlier Container/Vercel instructions are superseded.
+
 # LYNXHAN - User guide
 
 PHP-hosted release, 30 November 2026. Start with php -S 127.0.0.1:8080 -t dist router.php and open http://localhost:8080. Deployment and Feature map are available in both navigation bars. Original browser functionality is retained.

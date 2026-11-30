@@ -1,4 +1,44 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "container"
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/build-vercel.mjs",
+  "outputDirectory": ".vercel-static",
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/health.json"
+    },
+    {
+      "source": "/health/",
+      "destination": "/health.json"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/health.json"
+    },
+    {
+      "source": "/api/health/",
+      "destination": "/health.json"
+    },
+    {
+      "source": "/index.php",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
 }

@@ -1,11 +1,12 @@
 {
-  "name": "lynxhan",
-  "version": "1.0.0",
+  "name": "lynxhan-dockerqa",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.cjs",
     "bundle": "php bundle-docs.php",
-    "dev": "php -S 0.0.0.0:4173 -t dist router.php"
+    "dev": "php -S 0.0.0.0:4173 -t dist router.php",
+    "build": "node scripts/build-vercel.mjs"
   }
 }
